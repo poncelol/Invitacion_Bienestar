@@ -44,9 +44,24 @@ def main():
         # Damos tiempo a que cargue la página de Streamlit
         page.wait_for_timeout(15_000)
 
+        print(f"URL final: {page.url}")
+        if "/errors/" in page.url or "do not have access" in page.inner_text("body"):
+            print(
+                "ERROR: Streamlit dice que la app no existe o es privada. "
+                "Revisa APP_URL en el workflow y que la app sea pública."
+            )
+            browser.close()
+            sys.exit(1)
+
         boton = buscar_boton(page)
-        if boton is None:
+        app_cargada = any("/~/+/" in f.url for f in page.frames)
+        if boton is None and app_cargada:
             print("La app ya estaba despierta.")
+        elif boton is None:
+            print("ERROR: no encontré ni el botón ni la app. Revisa la URL.")
+            print(page.inner_text("body")[:500])
+            browser.close()
+            sys.exit(1)
         else:
             print("La app estaba dormida: la despierto.")
             boton.click()
