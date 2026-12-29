@@ -31,8 +31,8 @@ CONTACTO = "marizmendi@alimentacionbienestar.gob.mx"
 # si cambias el nombre de la página o los textos de Bookings, ajústalos.
 RECORTE = 330            # px ocultos arriba en computadora/tableta
 RECORTE_CELULAR = 366    # px ocultos arriba en celular
-ALTO_BOOKINGS = 960      # px visibles en computadora/tableta (con la fecha elegida, termina justo antes del pie de Microsoft)
-ALTO_CELULAR = 958       # px visibles en celular
+ALTO_BOOKINGS = 999      # px visibles en computadora/tableta (incluye el botón Reservar y termina justo antes del pie de Microsoft)
+ALTO_CELULAR = 998       # px visibles en celular
 # ─────────────────────────────────────────────────────────────────────
 
 BANDA, DORADO, GUINDA = "#4A0E25", "#BC955C", "#9D2449"
@@ -146,8 +146,9 @@ if horario:
                 '<b>15</b>, da clic en la hora, escribe tus datos y el nombre del proveedor, y da clic en '
                 '<b>Reservar</b>.</div>', unsafe_allow_html=True)
     # Bookings dentro de un marco que recorta su encabezado (logo y título de Microsoft):
-    # el iframe se sube RECORTE px y el marco oculta lo que queda arriba. scrolling="no" impide que
-    # el proveedor se desplace dentro de Bookings y vea el pie de Microsoft.
+    # el iframe se sube RECORTE px y el marco oculta lo que queda arriba. Se permite el
+    # desplazamiento interno para que el botón Reservar siempre sea alcanzable si Bookings crece
+    # (por ejemplo, con mensajes de error en los campos).
     marco = f"""<style>
       html,body{{margin:0;padding:0;background:transparent;overflow:hidden}}
       .marco{{height:{ALTO_BOOKINGS}px;overflow:hidden;border-radius:14px;border:1px solid #ece4da;background:#fff}}
@@ -167,7 +168,7 @@ if horario:
       .enviado .cancel{{margin-top:18px;background:#f6efe4;border-radius:12px;padding:14px 16px;text-align:left}}
       .enviado a{{color:{GUINDA};font-weight:700}}
     </style>
-    <div class="marco" id="marco"><iframe id="bk" src="{HORARIOS[horario]}" title="Registro en Microsoft Bookings" scrolling="no"></iframe></div>
+    <div class="marco" id="marco"><iframe id="bk" src="{HORARIOS[horario]}" title="Registro en Microsoft Bookings"></iframe></div>
     <div class="enviado" id="enviado">
       <div class="ico">✓</div>
       <h2>Registro enviado</h2>
