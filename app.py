@@ -146,14 +146,15 @@ if horario:
                 '<b>15</b>, da clic en la hora, escribe tus datos y el nombre del proveedor, y da clic en '
                 '<b>Reservar</b>.</div>', unsafe_allow_html=True)
     # Bookings dentro de un marco que recorta su encabezado (logo y título de Microsoft):
-    # el iframe se sube RECORTE px y el marco oculta lo que queda arriba. Se permite el
-    # desplazamiento interno para que el botón Reservar siempre sea alcanzable si Bookings crece
-    # (por ejemplo, con mensajes de error en los campos).
+    # el iframe se sube RECORTE px y el marco oculta lo que queda arriba. scrolling="no" impide que
+    # el proveedor se desplace dentro de Bookings y vea el pie de Microsoft. Los errores de Bookings
+    # salen en una ventana encima, no alargan el formulario, así que el botón Reservar no se corta.
+    # A 417 px o menos el título de Bookings ocupa un renglón más (por eso cambia el recorte).
     marco = f"""<style>
       html,body{{margin:0;padding:0;background:transparent;overflow:hidden}}
       .marco{{height:{ALTO_BOOKINGS}px;overflow:hidden;border-radius:14px;border:1px solid #ece4da;background:#fff}}
       .marco iframe{{display:block;width:100%;border:0;height:{RECORTE + ALTO_BOOKINGS}px;margin-top:-{RECORTE}px}}
-      @media (max-width:430px){{
+      @media (max-width:417px){{
         .marco{{height:{ALTO_CELULAR}px}}
         .marco iframe{{height:{RECORTE_CELULAR + ALTO_CELULAR}px;margin-top:-{RECORTE_CELULAR}px}}
       }}
@@ -168,7 +169,7 @@ if horario:
       .enviado .cancel{{margin-top:18px;background:#f6efe4;border-radius:12px;padding:14px 16px;text-align:left}}
       .enviado a{{color:{GUINDA};font-weight:700}}
     </style>
-    <div class="marco" id="marco"><iframe id="bk" src="{HORARIOS[horario]}" title="Registro en Microsoft Bookings"></iframe></div>
+    <div class="marco" id="marco"><iframe id="bk" src="{HORARIOS[horario]}" title="Registro en Microsoft Bookings" scrolling="no"></iframe></div>
     <div class="enviado" id="enviado">
       <div class="ico">✓</div>
       <h2>Registro enviado</h2>
